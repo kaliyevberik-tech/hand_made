@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hand_made.saule — Ручная работа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF5EE;
+    --cream-dark: #F0E8DB;
+    --terra: #C4784A;
+    --terra-light: #D9956C;
+    --terra-dark: #A05E35;
+    --rose: #D4A5A5;
+    --rose-light: #E8C9C9;
+    --brown: #2C1A0E;
+    --brown-mid: #6B3F24;
+    --brown-light: #9B6B4A;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(250,245,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196,120,74,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--brown);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--terra); font-style: italic; }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--brown-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+
+  nav a:hover { color: var(--terra); }
+
+  .nav-cta {
+    background: var(--terra) !important;
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    font-weight: 400 !important;
+    transition: background 0.25s !important;
+  }
+
+  .nav-cta:hover { background: var(--terra-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 3rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  /* Decorative thread pattern SVG */
+  .hero-pattern {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55%;
+    opacity: 0.18;
+  }
+
+  .hero-circle {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--rose-light) 0%, var(--cream-dark) 70%);
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+    border: 1px solid var(--terra);
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--brown-mid);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--terra);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    transition: background 0.25s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-primary:hover {
+    background: var(--terra-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    color: var(--brown);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(44,26,14,0.25);
+    transition: border-color 0.25s, color 0.25s;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .btn-ghost:hover { border-color: var(--terra); color: var(--terra); }
+
+  /* ── ABOUT ── */
+  .section { padding: 6rem 3rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--cream-dark);
+    border-radius: 2rem;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: 2rem;
+    left: -1.5rem;
+    background: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(44,26,14,0.12);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .about-badge-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .about-badge-text { font-size: 0.8rem; }
+  .about-badge-text strong { display: block; color: var(--brown); font-weight: 500; font-size: 0.95rem; }
+  .about-badge-text span { color: var(--brown-light); }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--brown-mid);
+    margin-bottom: 1rem;
+  }
+
+  /* ── CATALOG ── */
+  .catalog-section {
+    background: var(--cream-dark);
+    padding: 6rem 3rem;
+  }
+
+  .catalog-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .catalog-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .catalog-card {
+    background: var(--white);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid rgba(196,120,74,0.1);
+  }
+
+  .catalog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(44,26,14,0.1);
+  }
+
+  .catalog-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--rose-light), var(--cream-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.8rem;
+  }
+
+  .catalog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+  }
+
+  .catalog-card p {
+    font-size: 0.85rem;
+    color: var(--brown-light);
+    line-height: 1.6;
+  }
+
+  /* ── WHY ── */
+  .why-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 3rem;
+  }
+
+  .why-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--rose);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 60px;
+  }
+
+  .why-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-item p {
+    font-size: 0.9rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+  }
+
+  /* ── FOR WHOM ── */
+  .for-section {
+    background: var(--brown);
+    padding: 6rem 3rem;
+    color: var(--cream);
+  }
+
+  .for-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .for-section .section-tag { color: var(--rose); }
+  .for-section .section-title { color: var(--cream); }
+
+  .for-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .for-card {
+    border: 1px solid rgba(250,245,238,0.12);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .for-card:hover {
+    border-color: var(--terra);
+    background: rgba(196,120,74,0.07);
+  }
+
+  .for-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(212,165,165,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .for-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .for-card p {
+    font-size: 0.875rem;
+    color: rgba(250,245,238,0.6);
+    line-height: 1.7;
+  }
+
+  /* ── FORM ── */
+  .form-section {
+    padding: 6rem 3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .form-section .section-title { margin-bottom: 0.75rem; }
+
+  .form-section > p {
+    font-size: 1rem;
+    color: var(--brown-light);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 2rem;
+    padding: 3rem;
+    border: 1px solid rgba(196,120,74,0.15);
+    box-shadow: 0 8px 48px rgba(44,26,14,0.07);
+    text-align: left;
+  }
+
+  .form-group { margin-bottom: 1.5rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: 0.75rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--brown);
+    background: var(--cream);
+    transition: border-color 0.25s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--terra);
+    background: var(--white);
+  }
+
+  .form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .form-contacts {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .form-contacts a {
+    color: var(--terra);
+    text-decoration: none;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: #f0f9f4;
+    border-radius: 1rem;
+    color: #276748;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    color: rgba(250,245,238,0.6);
+    text-align: center;
+    padding: 2.5rem 3rem;
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--rose); text-decoration: none; }
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── DIVIDER ── */
+  .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-52%) translateX(-8px); }
+  }
+
+  .hero-circle { animation: float 6s ease-in-out infinite; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-circle { width: 260px; height: 260px; right: -40px; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .for-grid { grid-template-columns: 1fr; }
+    .section { padding: 4rem 1.5rem; }
+    .form-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">hand_made<span>.saule</span></div>
+  <ul>
+    <li><a href="#catalog">Изделия</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#partners">Партнёрам</a></li>
+    <li><a href="#order" class="nav-cta">Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-circle"></div>
+
+  <svg class="hero-pattern" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="300" cy="300" r="250" stroke="#C4784A" stroke-width="1.5"/>
+    <circle cx="300" cy="300" r="200" stroke="#C4784A" stroke-width="1"/>
+    <circle cx="300" cy="300" r="150" stroke="#D4A5A5" stroke-width="1.5"/>
+    <circle cx="300" cy="300" r="100" stroke="#D4A5A5" stroke-width="1"/>
+    <path d="M50 300 Q175 180 300 300 Q425 420 550 300" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+    <path d="M50 250 Q175 130 300 250 Q425 370 550 250" stroke="#D4A5A5" stroke-width="1" fill="none"/>
+    <path d="M50 350 Q175 230 300 350 Q425 470 550 350" stroke="#D4A5A5" stroke-width="1" fill="none"/>
+    <path d="M300 50 Q420 175 300 300 Q180 425 300 550" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+    <path d="M250 50 Q370 175 250 300 Q130 425 250 550" stroke="#D4A5A5" stroke-width="1" fill="none"/>
+    <path d="M350 50 Q470 175 350 300 Q230 425 350 550" stroke="#D4A5A5" stroke-width="1" fill="none"/>
+    <circle cx="300" cy="300" r="12" fill="#C4784A" opacity="0.5"/>
+    <circle cx="300" cy="300" r="5" fill="#C4784A"/>
+  </svg>
+
+  <div class="hero-content">
+    <span class="hero-tag">✦ Ручная работа · Индивидуальный заказ</span>
+    <h1>Вещи, созданные<br>с <em>душой</em> и<br>вниманием</h1>
+    <p>Сумочки, шапки, тапочки, шкатулки и аксессуары — каждое изделие делается вручную специально для вас. Никакого масспрома, только живое мастерство.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Оставить заявку</a>
+      <a href="#catalog" class="btn-ghost">Посмотреть изделия</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="why">
+  <div class="about">
+    <div class="about-visual">
+      <div class="about-card">
+        <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ball of yarn -->
+          <circle cx="120" cy="130" r="80" fill="#D4A5A5" opacity="0.3"/>
+          <circle cx="120" cy="130" r="80" stroke="#C4784A" stroke-width="2" fill="none"/>
+          <ellipse cx="120" cy="130" rx="80" ry="40" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+          <ellipse cx="120" cy="130" rx="40" ry="80" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+          <path d="M55 90 Q120 50 185 90" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+          <path d="M55 170 Q120 210 185 170" stroke="#C4784A" stroke-width="1.5" fill="none"/>
+          <!-- Knitting needles -->
+          <line x1="80" y1="40" x2="160" y2="120" stroke="#6B3F24" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="80" cy="40" r="8" fill="#6B3F24"/>
+          <line x1="160" y1="40" x2="80" y2="120" stroke="#9B6B4A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="160" cy="40" r="8" fill="#9B6B4A"/>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-icon">🧶</div>
+        <div class="about-badge-text">
+          <strong>100% ручная работа</strong>
+          <span>Каждое изделие уникально</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">О нас</span>
+      <h2 class="section-title">Мастерство в каждой петле</h2>
+      <p>hand_made.saule — это небольшое ателье, где каждое изделие создаётся вручную с любовью к деталям. Мы работаем только по индивидуальным заказам, чтобы каждая вещь идеально подходила именно вам.</p>
+      <p>Мы открыты к сотрудничеству с магазинами, домами мод, дизайнерами и свадебными салонами. Наши изделия — это идеальный подарок для тех, кто ценит индивидуальность и эстетику.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog-section" id="catalog">
+  <div class="catalog-inner">
+    <div class="catalog-header">
+      <span class="section-tag">Изделия</span>
+      <h2 class="section-title">Что мы создаём</h2>
+    </div>
+    <div class="catalog-grid">
+      <div class="catalog-card">
+        <div class="catalog-icon">👜</div>
+        <h3>Сумочки</h3>
+        <p>Вязаные и плетёные сумки любого размера и стиля под ваш образ</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-icon">🧢</div>
+        <h3>Шапки</h3>
+        <p>Тёплые и стильные головные уборы из натуральных материалов</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-icon">🩴</div>
+        <h3>Тапочки</h3>
+        <p>Уютные домашние тапочки, которые согреют и порадуют</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-icon">🪡</div>
+        <h3>Шкатулки</h3>
+        <p>Декоративные шкатулки ручной работы для украшений и мелочей</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-icon">🛁</div>
+        <h3>Мочалки</h3>
+        <p>Натуральные мочалки — экологичная альтернатива для ухода за кожей</p>
+      </div>
+      <div class="catalog-card">
+        <div class="catalog-icon">✨</div>
+        <h3>Аксессуары</h3>
+        <p>Повязки, браслеты, украшения и другие детали вашего образа</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section">
+  <div class="why-section">
+    <div class="why-header">
+      <span class="section-tag">Почему мы</span>
+      <h2 class="section-title">Ценность ручной работы</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <h3>Только индивидуальный заказ</h3>
+          <p>Каждое изделие создаётся специально для вас — с учётом ваших пожеланий по цвету, размеру и стилю.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <h3>100% ручная работа</h3>
+          <p>Никаких машин и конвейеров. Каждая петля — это труд и внимание живого мастера.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <h3>Уникальный результат</h3>
+          <p>Вы получаете вещь, которой нет ни у кого другого. Это и есть настоящая ценность.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div>
+          <h3>Идеально в подарок</h3>
+          <p>Вещь ручной работы — это самый искренний и запоминающийся подарок для близкого человека.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-section" id="partners">
+  <div class="for-inner">
+    <span class="section-tag">Для кого</span>
+    <h2 class="section-title">Работаем для всех,<br>кто ценит эстетику</h2>
+    <div class="for-grid">
+      <div class="for-card">
+        <div class="for-card-icon">🎁</div>
+        <h3>Частным клиентам</h3>
+        <p>Уникальный подарок для близких или особенная вещь для себя — создадим именно то, о чём вы мечтаете.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-card-icon">🏬</div>
+        <h3>Магазинам</h3>
+        <p>Готовы к оптовому сотрудничеству и поставкам уникальных изделий ручной работы для вашего ассортимента.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-card-icon">✂️</div>
+        <h3>Дизайнерам и домам мод</h3>
+        <p>Создаём эксклюзивные коллекционные изделия под запросы дизайнеров и модных домов.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-card-icon">💍</div>
+        <h3>Свадебным салонам</h3>
+        <p>Свадебные аксессуары и украшения ручной работы для особенного дня.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section" id="order">
+  <div class="form-section">
+    <span class="section-tag">Заказать</span>
+    <h2 class="section-title">Оставьте заявку</h2>
+    <p>Расскажите, что вы хотите — мы свяжемся с вами и обсудим детали. Отвечаем быстро.</p>
+
+    <div class="form-card">
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" id="name" placeholder="Как к вам обращаться?" />
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" />
+      </div>
+      <div class="form-group">
+        <label>Что хотите заказать?</label>
+        <textarea id="order-text" placeholder="Опишите изделие: тип, цвет, размер, для кого..."></textarea>
+      </div>
+      <button class="btn-primary form-submit" onclick="submitOrder()">Отправить заявку</button>
+      <div class="form-success" id="success-msg">
+        ✓ Спасибо! Мы получили вашу заявку и скоро свяжемся с вами.
+      </div>
+    </div>
+
+    <div class="form-contacts">
+      <span>Или напишите напрямую:</span>
+      <a href="https://wa.me/87029626220" target="_blank">WhatsApp</a>
+      <span>·</span>
+      <a href="https://t.me/87029626220" target="_blank">Telegram</a>
+      <span>·</span>
+      <a href="tel:87029626220">+7 702 962 62 20</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">hand_made.saule</div>
+  <p style="margin-bottom:0.75rem;">Ручная работа с душой · Индивидуальные заказы</p>
+  <p>
+    <a href="https://wa.me/87029626220" target="_blank">WhatsApp</a> &nbsp;·&nbsp;
+    <a href="https://t.me/87029626220" target="_blank">Telegram</a> &nbsp;·&nbsp;
+    <a href="tel:87029626220">+7 702 962 62 20</a>
+  </p>
+</footer>
+
+<script>
+function submitOrder() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const order = document.getElementById('order-text').value.trim();
+
+  if (!name || !phone || !order) {
+    alert('Пожалуйста, заполните все поля.');
+    return;
+  }
+
+  const msg = encodeURIComponent(
+    `Привет! Меня зовут ${name}.\nТелефон: ${phone}\nЗаказ: ${order}`
+  );
+
+  window.open(`https://wa.me/87029626220?text=${msg}`, '_blank');
+
+  document.getElementById('success-msg').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('order-text').value = '';
+}
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.catalog-card, .why-item, .for-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
